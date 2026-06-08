@@ -1,0 +1,221 @@
+
+:root {
+    --bg-start: #0f172a;
+    --bg-end: #111827;
+    --card-bg: rgba(15, 23, 42, 0.78);
+    --card-border: rgba(255, 255, 255, 0.12);
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(16, 185, 129, 0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 24%),
+        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    color: #e5e7eb;
+}
+
+.page-shell {
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    font-size: .9rem;
+    letter-spacing: .02em;
+}
+
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.section-title {
+    color: #f8fafc;
+    font-weight: 700;
+    letter-spacing: -.02em;
+}
+
+.text-soft {
+    color: #cbd5e1;
+}
+
+.form-label {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    background-color: rgba(15, 23, 42, 0.7);
+    border-color: rgba(148, 163, 184, 0.22);
+    color: #f8fafc;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(15, 23, 42, 0.9);
+    border-color: #34d399;
+    box-shadow: 0 0 0 .2rem rgba(52, 211, 153, 0.18);
+    color: #f8fafc;
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.character-preview {
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    background: linear-gradient(180deg, rgba(34, 197, 94, 0.16), rgba(59, 130, 246, 0.12));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.avatar-badge {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1.25rem;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    background: linear-gradient(135deg, #22c55e, #06b6d4);
+    color: #0f172a;
+    box-shadow: 0 18px 30px rgba(6, 182, 212, 0.24);
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .95rem 1rem;
+    border-radius: 1rem;
+    background: rgba(15, 23, 42, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: .85rem;
+}
+
+.action-item:last-child {
+    margin-bottom: 0;
+}
+
+.action-name {
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.action-note {
+    color: #94a3b8;
+    font-size: .92rem;
+}
+
+.action-pill {
+    white-space: nowrap;
+}
+
+.monster-card {
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    height: 100%;
+}
+
+.monster-card__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.monster-card__body {
+    padding: 1rem;
+}
+
+.monster-meta {
+    display: grid;
+    gap: .65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 1rem;
+}
+
+.monster-meta__item {
+    padding: .8rem .85rem;
+    border-radius: .95rem;
+    background: rgba(2, 6, 23, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.monster-meta__label {
+    display: block;
+    color: #94a3b8;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: .2rem;
+}
+
+.monster-meta__value {
+    color: #f8fafc;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+.monster-actions {
+    display: grid;
+    gap: .65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.monster-action {
+    border-radius: .9rem;
+    font-weight: 700;
+}
+
+.monster-avatar {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    display: grid;
+    place-items: center;
+    color: #0f172a;
+    font-size: 1.55rem;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.2);
+    flex: 0 0 auto;
+}
+
+.monster-title {
+    color: #f8fafc;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: .2rem;
+}
+
+.monster-subtitle {
+    color: #cbd5e1;
+    font-size: .92rem;
+}
+
+.monster-count {
+    color: #93c5fd;
+    font-weight: 700;
+}
+
+.monster-list {
+    align-items: stretch;
+}
+
+.empty-state-hidden {
+    display: none;
+}

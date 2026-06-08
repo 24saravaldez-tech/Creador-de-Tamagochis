@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monstruos</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <main class="page-shell">
+        <div class="container">
+            <div class="row justify-content-center mb-4">
+                <div class="col-12 col-lg-10 text-center">
+                    <span class="hero-chip mb-3">Monstruos Academy</span>
+                    <h1 class="display-5 fw-bold text-white mb-3">Crea tu personaje monstruoso</h1>
+                    <p class="lead text-soft mb-0">Un apartado dividido en dos partes: a la izquierda registras tu
+                        personaje y a la derecha ves sus acciones disponibles.</p>
+                </div>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-12 col-lg-5">
+                    <section class="card glass-card h-100 rounded-4">
+                        <div class="card-body p-4 p-xl-5">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <div>
+                                    <h2 class="h3 section-title mb-1">Datos del personaje</h2>
+                                    <p class="text-soft mb-0">Completa la información básica del monstruo.</p>
+                                </div>
+                                <span class="badge text-bg-success rounded-pill px-3 py-2">Formulario</span>
+                            </div>
+                            <form id="monsterForm" class="row g-3">
+                                <div class="col-12">
+                                    <label for="nombre" class="form-label">Nombre del personaje</label>
+                                    <input type="text" class="form-control form-control-lg" id="nombre"
+                                        placeholder="Ej. Gorgón, Moco, Trol...">
+                                </div>
+                                <div class="col-12">
+                                    <label for="color" class="form-label">Color</label>
+                                    <select class="form-select form-select-lg" name="color" id="color">
+                                        <option selected>Selecciona un color</option>
+                                        <option value="#22c55e">Verde</option>
+                                        <option value="#ef4444">Rojo</option>
+                                        <option value="#a855f7">Morado</option>
+                                        <option value="#3b82f6">Azul</option>
+                                        <option value="#111827">Negro</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="alimentacion" class="form-label">Tipo de alimentación</label>
+                                    <select class="form-select form-select-lg" id="alimentacion" name="alimentacion">
+                                        <option selected>Selecciona un tipo</option>
+                                        <option>Carnívoro</option>
+                                        <option>Herbívoro</option>
+                                        <option>Omnívoro</option>
+                                        <option>Insectívoro</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="edad" class="form-label">Edad</label>
+                                    <input type="number" class="form-control form-control-lg" id="edad"
+                                        placeholder="Ej. 120" name="edad">
+                                </div>
+                                <div class="col-12 pt-2">
+                                    <div class="character-preview">
+                                        <div class="d-flex align-items-center gap-3 mb-3">
+                                            <div class="avatar-badge">👾</div>
+                                            <div>
+                                                <h3 class="h5 mb-1 text-white">Vista previa</h3>
+                                                <p class="mb-0 text-soft">Así lucirá la ficha del personaje.</p>
+                                            </div>
+                                        </div>
+                                        <div class="row g-2 small text-soft">
+                                            <div class="col-6">
+                                                <div
+                                                    class="p-3 rounded-3 bg-dark bg-opacity-50 border border-white border-opacity-10">
+                                                    <div class="text-uppercase opacity-75 mb-1">Nombre</div>
+                                                    <div class="text-white fw-semibold" id="previewNombre">Tu personaje
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div
+                                                    class="p-3 rounded-3 bg-dark bg-opacity-50 border border-white border-opacity-10">
+                                                    <div class="text-uppercase opacity-75 mb-1">Color</div>
+                                                    <div class="d-flex">
+                                                        <div class="text-white fw-semibold" id="previewColor">
+                                                            Personalizado</div>
+                                                        <div id="div-Color" class="d-none"></div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div
+                                                    class="p-3 rounded-3 bg-dark bg-opacity-50 border border-white border-opacity-10">
+                                                    <div class="text-uppercase opacity-75 mb-1">Alimentación</div>
+                                                    <div class="text-white fw-semibold" id="previewAlimentacion">
+                                                        Definida</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div
+                                                    class="p-3 rounded-3 bg-dark bg-opacity-50 border border-white border-opacity-10">
+                                                    <div class="text-uppercase opacity-75 mb-1">Edad</div>
+                                                    <div class="text-white fw-semibold" id="previewEdad">En años</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 pt-2">
+                                    <button type="submit" class="btn btn-success btn-lg w-100 fw-semibold">
+                                        Crear monstruo
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+                <div class="col-12 col-lg-7">
+                    <section class="card glass-card h-100 rounded-4">
+                        <div class="card-body p-4 p-xl-5">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <div>
+                                    <h2 class="h3 section-title mb-1">Monstruos creados</h2>
+                                    <p class="text-soft mb-0">Espacio visual para mostrar cada personaje con sus
+                                        acciones.</p>
+                                </div>
+                                <span class="badge text-bg-primary rounded-pill px-3 py-2">Vista previa</span>
+                            </div>
+                            <div class="row g-3">
+                                <!-- <div class="col-12">
+                                    <article class="monster-card">
+                                        <div class="monster-card__header">
+                                            <div class="monster-avatar" style="background:#22c55e;">👾</div>
+                                            <div>
+                                                <h3 class="monster-title mb-0">Gorgón</h3>
+                                                <div class="monster-subtitle">Carnívoro · 120 años</div>
+                                            </div>
+                                        </div>
+                                        <div class="monster-card__body">
+                                            <div class="monster-meta">
+                                                <div class="monster-meta__item">
+                                                    <span class="monster-meta__label">Color</span>
+                                                    <span class="monster-meta__value">Verde</span>
+                                                </div>
+                                                <div class="monster-meta__item">
+                                                    <span class="monster-meta__label">Alimentación</span>
+                                                    <span class="monster-meta__value">Carnívoro</span>
+                                                </div>
+                                            </div>
+                                            <div class="monster-actions">
+                                                <button type="button"
+                                                    class="btn btn-success monster-action">Comer</button>
+                                                <button type="button"
+                                                    class="btn btn-info monster-action">Llorar</button>
+                                                <button type="button"
+                                                    class="btn btn-warning monster-action">Dormir</button>
+                                                <button type="button"
+                                                    class="btn btn-danger monster-action">Hablar</button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div> -->
+                                <!-- <div class="col-12">
+                                    <article class="monster-card">
+                                        <div class="monster-card__header">
+                                            <div class="monster-avatar" style="background:#a855f7;">👻</div>
+                                            <div>
+                                                <h3 class="monster-title mb-0">Moco</h3>
+                                                <div class="monster-subtitle">Omnívoro · 80 años</div>
+                                            </div>
+                                        </div>
+                                        <div class="monster-card__body">
+                                            <div class="monster-meta">
+                                                <div class="monster-meta__item">
+                                                    <span class="monster-meta__label">Color</span>
+                                                    <span class="monster-meta__value">Morado</span>
+                                                </div>
+                                                <div class="monster-meta__item">
+                                                    <span class="monster-meta__label">Alimentación</span>
+                                                    <span class="monster-meta__value">Omnívoro</span>
+                                                </div>
+                                            </div>
+                                            <div class="monster-actions">
+                                                <button type="button"
+                                                    class="btn btn-success monster-action">Comer</button>
+                                                <button type="button"
+                                                    class="btn btn-info monster-action">Llorar</button>
+                                                <button type="button"
+                                                    class="btn btn-warning monster-action">Dormir</button>
+                                                <button type="button"
+                                                    class="btn btn-danger monster-action">Hablar</button> -->
+
+                                                    <div id="divVisual"></div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./app.js"></script>
+</body>
+
+</html>
