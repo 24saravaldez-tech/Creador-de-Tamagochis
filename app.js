@@ -57,6 +57,10 @@ class Monstruo {
         return this.#vida
     }
 
+    get id() {
+        return this.#id
+    }
+
     static createId() {
         return Date.now() + (Math.floor(Math.random() * 100))
     }
@@ -160,7 +164,7 @@ formulario.addEventListener('submit', (event) => {
                             </div>
                             <div class="monster-actions">
                                 <button type="button"
-                                    class="btn btn-success monster-action" onclick="'${nuevoMonstruo.comer}'">Comer</button>
+                                    class="btn btn-success monster-action comer" data-id="${nuevoMonstruo.id}">Comer</button>
                                 <button type="button"
                                     class="btn btn-info monster-action">Llorar</button>
                                 <button type="button"
@@ -173,6 +177,11 @@ formulario.addEventListener('submit', (event) => {
                 </div>`
 
     visual.innerHTML = html
+
+    let botones = document.querySelectorAll('.comer')
+    botones.forEach(item => item.addEventListener('click', (event) => {
+        console.log(event.target.getAttribute('data-id'))
+    }))
 })
 
 
