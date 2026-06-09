@@ -1,4 +1,5 @@
 let visual = document.querySelector('#divVisual')
+let monstruos = []
 
 class Monstruo {
     #name;
@@ -129,7 +130,6 @@ inputEdad.addEventListener('input', (event) => {
     if (event.target.value === '') {
         previewEdad.textContent = 'En años'
     }
-
 })
 
 
@@ -139,6 +139,7 @@ let formulario = document.querySelector('#monsterForm');
 formulario.addEventListener('submit', (event) => {
     event.preventDefault()
     let nuevoMonstruo = new Monstruo(event.target.nombre.value, event.target.color.value, event.target.alimentacion.value, event.target.edad.value)
+    monstruos.push(nuevoMonstruo)
     //  console.log(nuevoMonstruo)
 
     let html = `                  
@@ -166,11 +167,11 @@ formulario.addEventListener('submit', (event) => {
                                 <button type="button"
                                     class="btn btn-success monster-action comer" data-id="${nuevoMonstruo.id}">Comer</button>
                                 <button type="button"
-                                    class="btn btn-info monster-action">Llorar</button>
+                                    class="btn btn-info monster-action llorar" data-id="${nuevoMonstruo.id}">Llorar</button>
                                 <button type="button"
-                                    class="btn btn-warning monster-action">Dormir</button>
+                                    class="btn btn-warning monster-action dormir" data-id="${nuevoMonstruo.id}">Dormir</button>
                                 <button type="button"
-                                    class="btn btn-danger monster-action">Hablar</button>
+                                    class="btn btn-danger monster-action hablar" data-id="${nuevoMonstruo.id}">Hablar</button>
                             </div>
                         </div>
                     </article>
@@ -178,8 +179,50 @@ formulario.addEventListener('submit', (event) => {
 
     visual.innerHTML = html
 
-    let botones = document.querySelectorAll('.comer')
-    botones.forEach(item => item.addEventListener('click', (event) => {
+    let botonesComer = document.querySelectorAll('.comer')
+
+    botonesComer.forEach(item => item.addEventListener('click', (event) => {
+
+        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
+        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
+        monstruo.comer() //Se llama a la funcion comer para monstruo.
+
+        console.log(event.target.getAttribute('data-id'))
+    }))
+
+
+    let botonesLlorar = document.querySelectorAll('.llorar')
+
+    botonesLlorar.forEach(item => item.addEventListener('click', (event) => {
+
+        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
+        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
+        monstruo.llorar() //Se llama a la funcion comer para monstruo.
+
+        console.log(event.target.getAttribute('data-id'))
+    }))
+
+
+    let botonesDormir = document.querySelectorAll('.dormir')
+
+    botonesDormir.forEach(item => item.addEventListener('click', (event) => {
+
+        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
+        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
+        monstruo.dormir() //Se llama a la funcion comer para monstruo.
+
+        console.log(event.target.getAttribute('data-id'))
+    }))
+
+
+    let botonesHablar = document.querySelectorAll('.hablar')
+
+    botonesHablar.forEach(item => item.addEventListener('click', (event) => {
+
+        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
+        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
+        monstruo.hablar() //Se llama a la funcion comer para monstruo.
+
         console.log(event.target.getAttribute('data-id'))
     }))
 })
