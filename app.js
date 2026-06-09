@@ -27,15 +27,29 @@ class Monstruo {
     }
 
     set color(value) {
-        this.#color = value
+        let coloresPermitidos = ['#22c55e', '#ef4444', '#a855f7', '#3b82f6', '#111827']
+        if (coloresPermitidos.includes(value)) {
+            this.#color = value
+        } else {
+            throw new Error('El color seleccionado no es valido')
+        }
     }
 
     set alimentacion(value) {
-        this.#alimentacion = value
+        let alimentacionesPermitidas = ['carnivoro', 'herbivoro', 'omnivoro', 'insectivoro']
+        if (alimentacionesPermitidas.includes(value)) {
+            this.#alimentacion = value
+        } else {
+            throw new Error('La alimentacion seleccionado no es valido')
+        }
     }
 
     set edad(value) {
-        this.#edad = value
+        if (value > 0 && value <= 100) {
+            this.#edad = value
+        } else {
+            throw new Error('Tu tamagotchi no puede tener mas de 100 años ni menos de 1')
+        }
     }
 
     get name() {
@@ -134,97 +148,90 @@ inputEdad.addEventListener('input', (event) => {
 
 
 
-
 let formulario = document.querySelector('#monsterForm');
+
 formulario.addEventListener('submit', (event) => {
     event.preventDefault()
-    let nuevoMonstruo = new Monstruo(event.target.nombre.value, event.target.color.value, event.target.alimentacion.value, event.target.edad.value)
-    monstruos.push(nuevoMonstruo)
-    //  console.log(nuevoMonstruo)
+    let html = ''
 
-    let html = `                  
+    try {
+        let nuevoMonstruo = new Monstruo(event.target.nombre.value, event.target.color.value, event.target.alimentacion.value, event.target.edad.value)
+        monstruos.push(nuevoMonstruo)
+
+        monstruos.forEach(monstruo => {
+            html += `                  
                 <div class="col-12">
                     <article class="monster-card">
                         <div class="monster-card__header">
-                            <div class="monster-avatar" style="background:${nuevoMonstruo.color};">👾</div>
+                            <div class="monster-avatar" style="background:${monstruo.color};">👾</div>
                             <div>
-                                <h3 class="monster-title mb-0">${nuevoMonstruo.name}</h3>
-                                <div class="monster-subtitle">${nuevoMonstruo.alimentacion} · ${nuevoMonstruo.edad} años</div>
+                                <h3 class="monster-title mb-0">${monstruo.name}</h3>
+                                <div class="monster-subtitle">${monstruo.alimentacion} · ${monstruo.edad} años</div>
                             </div>
                         </div>
                         <div class="monster-card__body">
                             <div class="monster-meta">
                                 <div class="monster-meta__item">
                                     <span class="monster-meta__label">Color</span>
-                                    <span class="monster-meta__value">${nuevoMonstruo.color}</span>
+                                    <span class="monster-meta__value">${monstruo.color}</span>
                                 </div>
                                 <div class="monster-meta__item">
                                     <span class="monster-meta__label">Alimentación</span>
-                                    <span class="monster-meta__value">${nuevoMonstruo.alimentacion}</span>
+                                    <span class="monster-meta__value">${monstruo.alimentacion}</span>
                                 </div>
                             </div>
                             <div class="monster-actions">
                                 <button type="button"
-                                    class="btn btn-success monster-action comer" data-id="${nuevoMonstruo.id}">Comer</button>
+                                    class="btn btn-success monster-action" data-id="${monstruo.id}">Comer</button>
                                 <button type="button"
-                                    class="btn btn-info monster-action llorar" data-id="${nuevoMonstruo.id}">Llorar</button>
+                                    class="btn btn-info monster-action" data-id="${monstruo.id}">Llorar</button>
                                 <button type="button"
-                                    class="btn btn-warning monster-action dormir" data-id="${nuevoMonstruo.id}">Dormir</button>
+                                    class="btn btn-warning monster-action" data-id="${monstruo.id}">Dormir</button>
                                 <button type="button"
-                                    class="btn btn-danger monster-action hablar" data-id="${nuevoMonstruo.id}">Hablar</button>
+                                    class="btn btn-danger monster-action" data-id="${monstruo.id}">Hablar</button>
                             </div>
                         </div>
                     </article>
                 </div>`
 
+        })
+
+    } catch (error) {
+        showMessage(error.message)
+        const alert = bootstrap.Alert.getOrCreateInstance('#alerta')
+        setTimeout(() => {
+            alert.close()
+        }, 5000)
+    }
+
     visual.innerHTML = html
+    formulario.reset()
 
-    let botonesComer = document.querySelectorAll('.comer')
-
-    botonesComer.forEach(item => item.addEventListener('click', (event) => {
-
-        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
-        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
-        monstruo.comer() //Se llama a la funcion comer para monstruo.
-
-        console.log(event.target.getAttribute('data-id'))
-    }))
-
-
-    let botonesLlorar = document.querySelectorAll('.llorar')
-
-    botonesLlorar.forEach(item => item.addEventListener('click', (event) => {
-
-        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
-        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
-        monstruo.llorar() //Se llama a la funcion comer para monstruo.
-
-        console.log(event.target.getAttribute('data-id'))
-    }))
-
-
-    let botonesDormir = document.querySelectorAll('.dormir')
-
-    botonesDormir.forEach(item => item.addEventListener('click', (event) => {
-
-        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
-        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
-        monstruo.dormir() //Se llama a la funcion comer para monstruo.
-
-        console.log(event.target.getAttribute('data-id'))
-    }))
-
-
-    let botonesHablar = document.querySelectorAll('.hablar')
-
-    botonesHablar.forEach(item => item.addEventListener('click', (event) => {
-
-        let id = parseInt(event.target.getAttribute('data-id')) //Busco el id pasandolo a numero o parseandolo
-        let monstruo = monstruos.find(item => item.id === id) //Creo la variable monstruo en singular. El resultado depende del valor encontrado del array de monstuos, buscando que el item.id sea igual al id que fue presionado.
-        monstruo.hablar() //Se llama a la funcion comer para monstruo.
-
-        console.log(event.target.getAttribute('data-id'))
-    }))
 })
 
+visual.addEventListener('click', (event) => {
+    let monstruo = monstruos.find(item => item.id == event.target.getAttribute('data-id'))
 
+    if (event.target.classList.contains('btn-success')) {
+        monstruo.comer()
+    } else if (event.target.classList.contains('btn-info')) {
+        monstruo.llorar()
+    } else if (event.target.classList.contains('btn-warning')) {
+        monstruo.dormir()
+    } else if (event.target.classList.contains('btn-danger')) {
+        monstruo.hablar()
+    }
+})
+
+const showMessage = (message) => {
+    let alert = `<div id="alerta" class="alert alert-danger alert-dismissible fade show" role="alert">
+  <strong>Error! </strong> ${message}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>`;
+
+    let revisarAlerta = document.querySelector('#alerta')
+    if (revisarAlerta) {
+        revisarAlerta.remove()
+    }
+    formulario.insertAdjacentHTML('beforebegin', alert)
+}
